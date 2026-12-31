@@ -7,15 +7,23 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: WA_MODE
+        value: baileys
       - key: BRIDGE_SECRET
         generateValue: true
+      - key: ALLOWED_WA_PHONE
+        sync: false
+      - key: WA_SESSION_B64
+        sync: false
+      - key: WA_TARGET_JID
+        sync: false
       - key: WA_VERIFY_TOKEN
         generateValue: true
       - key: WA_ACCESS_TOKEN
         sync: false
       - key: WA_PHONE_NUMBER_ID
-        sync: false
-      - key: ALLOWED_WA_PHONE
         sync: false
       - key: META_APP_SECRET
         sync: false

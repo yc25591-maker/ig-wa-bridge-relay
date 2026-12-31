@@ -14,8 +14,14 @@ if (missing.length > 0) {
 const { server, close } = createBridgeServer(config);
 
 server.listen(config.port, () => {
-  console.log(`IG <-> WA köprü sunucusu çalışıyor: http://0.0.0.0:${config.port}`);
-  console.log(`Sağlık kontrolü: /health | Webhook: /webhook | WebSocket: /ws`);
+  const modeLabel =
+    config.waMode === 'cloud' ? 'Meta Cloud API' : 'Sınırsız WhatsApp Web (Baileys)';
+  console.log(`IG <-> WA köprü sunucusu çalışıyor (${modeLabel}): http://0.0.0.0:${config.port}`);
+  if (config.waMode === 'baileys') {
+    console.log(`Eşleştirme paneli: /pair | Sağlık: /health | WebSocket: /ws`);
+  } else {
+    console.log(`Sağlık kontrolü: /health | Webhook: /webhook | WebSocket: /ws`);
+  }
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

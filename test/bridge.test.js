@@ -6,6 +6,7 @@ import { createBridgeServer } from '../src/app.js';
 
 const BASE_CONFIG = {
   port: 0,
+  waMode: 'cloud',
   bridgeSecret: 'super-secret-bridge-key',
   waAccessToken: 'test-wa-token',
   waPhoneNumberId: '111222333',
